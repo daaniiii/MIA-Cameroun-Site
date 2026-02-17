@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIA Cameroun | Version Premium Bootstrap</title>
+
+    <link rel="stylesheet" href="bootstrap.min.css">
+
+    <style>
+        :root {
+            --vert-cam: #007A5E;
+            --rouge-cam: #CE1126;
+            --jaune-cam: #FCD116;
+            --bleu-tech: #00274D;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Barre de navigation stylisée */
+        .navbar-mia {
+            background-color: var(--bleu-tech);
+            border-bottom: 3px solid var(--rouge-cam);
+            transition: all 0.5s;
+        }
+
+        /* Effet Hero avec dégradé aux couleurs nationales */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        linear-gradient(to right, var(--vert-cam), var(--rouge-cam), var(--jaune-cam));
+            padding: 120px 0;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        /* Animation du logo central */
+        .logo-main {
+            max-height: 180px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(252, 209, 22, 0.4));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Cartes interactives */
+        .mia-card {
+            border: none;
+            transition: all 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+        .mia-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        .border-v { border-color: var(--vert-cam) !important; }
+        .border-r { border-color: var(--rouge-cam) !important; }
+        .border-j { border-color: var(--jaune-cam) !important; }
+
+        /* Formulaire stylisé */
+        .form-control:focus {
+            border-color: var(--vert-cam);
+            box-shadow: 0 0 0 0.25rem rgba(0, 122, 94, 0.25);
+        }
+
+        .btn-cam {
+            background-color: var(--rouge-cam);
+            color: white;
+            border: none;
+            font-weight: bold;
+            padding: 12px;
+        }
+        .btn-cam:hover {
+            background-color: var(--vert-cam);
+            color: var(--jaune-cam);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-mia sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="logo.png" alt="MIA" height="45">
+                <span class="ms-3 fw-bold tracking-widest">MIA CAMEROUN</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">ACCUEIL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#a-propos">À PROPOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programmes">PROGRAMMES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="accueil" class="hero-banner text-center">
+        <div class="container mt-4">
+            <h1 class="display-3 fw-bold mb-3 animate__animated animate__fadeInDown">Maison de l'IA</h1>
+            <p class="lead mb-5 opacity-75">L'Intelligence Artificielle pour l'émergence du Cameroun</p>
+            <img src="logo.png" alt="Logo MIA" class="logo-main img-fluid">
+        </div>
+    </header>
+
+    <section id="a-propos" class="py-5">
+        <div class="container py-4">
+            <h2 class="text-center mb-5 fw-bold" style="color: var(--bleu-tech);">NOTRE MISSION</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm mia-card border-v bg-light">
+                        <div class="card-body py-5">
+                            <h3 class="h4 fw-bold" style="color: var(--vert-cam);">Mission</h3>
+                            <p class="text-muted">Démocratiser les outils de l'IA pour stimuler l'économie nationale.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm mia-card border-r bg-light">
+                        <div class="card-body py-5">
+                            <h3 class="h4 fw-bold" style="color: var(--rouge-cam);">Vision</h3>
+                            <p class="text-muted">Placer le Cameroun comme le hub technologique d'Afrique Centrale.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm mia-card border-j bg-light">
+                        <div class="card-body py-5">
+                            <h3 class="h4 fw-bold" style="color: var(--jaune-cam);">Valeurs</h3>
+                            <p class="text-muted">Innovation, Collaboration et Souveraineté Numérique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programmes" class="py-5 bg-dark text-white">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold text-uppercase">Programmes & Actions</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="p-4 border border-secondary rounded h-100">
+                        <h4 class="text-warning">Formations</h4>
+                        <p>Certifications internationales en Data Science et Machine Learning.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-4 border border-secondary rounded h-100">
+                        <h4 class="text-warning">Ateliers</h4>
+                        <p>Pratique sur des cas d'usage agricoles et médicaux locaux.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-4 border border-secondary rounded h-100">
+                        <h4 class="text-warning">Hackathons</h4>
+                        <p>Compétitions nationales pour résoudre les défis du pays.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-7">
+                    <div class="card shadow p-4 p-md-5 border-0 rounded-4">
+                        <h2 class="text-center mb-4 fw-bold" style="color: var(--vert-cam);">REJOIGNEZ-NOUS</h2>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-uppercase">Nom Complet</label>
+                                <input type="text" class="form-control form-control-lg bg-light" placeholder="Ex: Paul Biya">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-uppercase">Email Professionnel</label>
+                                <input type="email" class="form-control form-control-lg bg-light" placeholder="contact@mia.cm">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase">Message</label>
+                                <textarea class="form-control bg-light" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-cam btn-lg w-100 shadow">ENVOYER LE MESSAGE</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center text-white" style="background: #0b0b0b;">
+        <p class="mb-0 small opacity-50">&copy; 2024 MIA CAMEROUN - Force et Innovation</p>
+    </footer>
+
+       <script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>
